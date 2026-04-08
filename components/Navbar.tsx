@@ -7,11 +7,11 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 interface NavbarProps {
-  brand = 'Spotify Vibes'
+  brand?: string
   links?: { label: string; href: string }[]
-  ctaLabel = 'Get Premium'
-  ctaHref = '#pricing'
-  transparentOnHero = true
+  ctaLabel?: string
+  ctaHref?: string
+  transparentOnHero?: boolean
 }
 
 export default function Navbar({
@@ -55,28 +55,30 @@ export default function Navbar({
               {link.label}
             </Link>
           ))}
-          <Button asChild className="rounded-lg bg-[#1DB954] px-6 py-3 text-[#191414] hover:bg-[#1DB954]/90">
+          <Button asChild className="rounded-lg bg-[#1DB954] px-6 py-3 text-[#191414] hover:bg-[#18a64a]">
             <Link href={ctaHref}>{ctaLabel}</Link>
           </Button>
         </div>
 
-        <button onClick={() => setIsOpen((v) => !v)} className="md:hidden text-white" aria-label="Toggle Menu">
+        <button
+          className="flex items-center text-white md:hidden"
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-label="Toggle menu"
+        >
           {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </nav>
 
       {isOpen && (
-        <div className="border-t border-white/10 bg-[#191414] px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
+        <div className="border-t border-white/10 bg-[#191414] px-4 py-6 md:hidden">
+          <div className="flex flex-col gap-4">
             {links.map((link) => (
-              <Link key={link.label} href={link.href} className="font-['Bebas_Neue'] text-2xl tracking-wide text-white/90" onClick={() => setIsOpen(false)}>
+              <Link key={link.label} href={link.href} className="font-['Bebas_Neue'] text-xl text-white/85">
                 {link.label}
               </Link>
             ))}
-            <Button asChild className="mt-2 rounded-lg bg-[#1DB954] text-[#191414] hover:bg-[#1DB954]/90">
-              <Link href={ctaHref} onClick={() => setIsOpen(false)}>
-                {ctaLabel}
-              </Link>
+            <Button asChild className="rounded-lg bg-[#1DB954] px-6 py-3 text-[#191414] hover:bg-[#18a64a]">
+              <Link href={ctaHref}>{ctaLabel}</Link>
             </Button>
           </div>
         </div>

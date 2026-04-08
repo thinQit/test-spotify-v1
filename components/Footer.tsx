@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 interface FooterProps {
   variant?: 'columns' | 'minimal' | 'cta'
-  brand = 'Spotify Vibes'
+  brand?: string
 }
 
 export default function Footer({ variant = 'columns', brand = 'Spotify Vibes' }: Partial<FooterProps>) {
@@ -42,24 +42,36 @@ export default function Footer({ variant = 'columns', brand = 'Spotify Vibes' }:
             <div>
               <h4 className="font-['Anton'] text-xl">Explore</h4>
               <div className="mt-3 space-y-2 font-['Bebas_Neue'] text-xl text-white/80">
-                <Link href="#playlists" className="block hover:text-[#1DB954]">Playlists</Link>
-                <Link href="#artists" className="block hover:text-[#1DB954]">Artists</Link>
-                <Link href="#videos" className="block hover:text-[#1DB954]">Videos</Link>
+                <Link href="#playlists" className="block hover:text-[#1DB954]">
+                  Playlists
+                </Link>
+                <Link href="#artists" className="block hover:text-[#1DB954]">
+                  Artists
+                </Link>
+                <Link href="#pricing" className="block hover:text-[#1DB954]">
+                  Plans
+                </Link>
               </div>
             </div>
             <div>
-              <h4 className="font-['Anton'] text-xl">Premium</h4>
+              <h4 className="font-['Anton'] text-xl">Company</h4>
               <div className="mt-3 space-y-2 font-['Bebas_Neue'] text-xl text-white/80">
-                <Link href="#pricing" className="block hover:text-[#1DB954]">Plans</Link>
-                <Link href="#download" className="block hover:text-[#1DB954]">Download</Link>
-                <Link href="#faq" className="block hover:text-[#1DB954]">FAQ</Link>
+                <Link href="#" className="block hover:text-[#1DB954]">
+                  About
+                </Link>
+                <Link href="#" className="block hover:text-[#1DB954]">
+                  Careers
+                </Link>
+                <Link href="#" className="block hover:text-[#1DB954]">
+                  Contact
+                </Link>
               </div>
             </div>
             <div>
               <h4 className="font-['Anton'] text-xl">Follow</h4>
-              <div className="mt-3 flex gap-4 text-white/85">
-                <Instagram className="h-5 w-5" />
-                <Youtube className="h-5 w-5" />
+              <div className="mt-3 flex gap-4 text-white/80">
+                <Instagram className="h-6 w-6" />
+                <Youtube className="h-6 w-6" />
               </div>
             </div>
           </div>
